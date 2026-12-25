@@ -43,13 +43,38 @@ npm run build
 
 Për ta hapur build-in e prodhimit, ekzekuto `npm start` nga e njëjta dosje.
 
+## Hyrja me GitHub · Java 5
+
+Kur të jesh gati ta konfigurosh hyrjen, apliko [schema-java05.sql](aplikacioni/schema-java05.sql) në degën e zhvillimit që përdor aplikacioni. Migrimi krijon `profilet` dhe shton `rides.shofer_id`. Udhëtimet ekzistuese marrin pronar vetëm kur e cakton në PostgreSQL.
+
+1. Te GitHub, hap **Settings → Developer settings → OAuth Apps** dhe regjistro një aplikacion për zhvillim lokal. Vendos `http://localhost:3000` si **Homepage URL** dhe `http://localhost:3000/api/auth/callback/github` si **Authorization callback URL**. [Udhëzimi i GitHub](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app)
+2. Plotëso `GITHUB_ID` me Client ID dhe `GITHUB_SECRET` me Client Secret në `aplikacioni/.env.local`. Ruaj `DATABASE_URL` ekzistues, cakto `NEXTAUTH_URL=http://localhost:3000` dhe gjenero `NEXTAUTH_SECRET` me `openssl rand -base64 32` ose me një gjenerator lokal të sekreteve. Mbaje `.env.local` jashtë Git-it. [Shablloni i variablave](aplikacioni/.env.example), [Opsionet e NextAuth](https://next-auth.js.org/configuration/options)
+3. Rinis `npm run dev`, hap `/panel` dhe zgjidh **Hyr me GitHub**. Në hyrjen e parë profili merr rolin **Pasagjer**. Paneli shfaq ID-në e GitHub që i duhet administratorit për caktimin e pronësisë.
+
+Për ta provuar panelin si shofer në databazën e ushtrimeve, përdor ID-në e një profili që është krijuar nga hyrja me GitHub. Zëvendëso `ID_GITHUB` në të dy komandat dhe ekzekutoji në SQL Editor kur ke leje për caktimin.
+
+```sql
+BEGIN;
+UPDATE profilet SET roli = 'shofer' WHERE github_id = 'ID_GITHUB';
+UPDATE rides
+SET shofer_id = 'ID_GITHUB'
+WHERE id = '2' AND shofer_id IS NULL
+  AND EXISTS (SELECT 1 FROM profilet WHERE github_id = 'ID_GITHUB' AND roli = 'shofer');
+COMMIT;
+```
+
+Pas rifreskimit, `/panel` tregon formularët për udhëtimet e atij shoferi. Ndryshimi i orës verifikohet në server me identitetin nga sesioni dhe rolin e pronësinë aktuale nga databaza. Sesioni ruhet në cookie-n e NextAuth. Lista, detajet dhe simulimi i kërkesës hapen edhe pa hyrje.
+
+Në prodhim, cakto `NEXTAUTH_URL` te adresa HTTPS e aplikacionit dhe përdor një OAuth App për atë adresë, me callback `/api/auth/callback/github`. Vendos variablat e prodhimit te **Environment Variables** të projektit.
+
 ## Dokumentet
 
 - [Exit Ticket](exit-ticket.md) për problemin, përdoruesin kryesor dhe një veçori jashtë MVP-së.
 - [PRD](prd.md) për rolet, kërkesat, rrjedhat dhe kriteret e pranimit.
 - [Java 2](java-02.md) për përshkrimin e tri ekraneve dhe planin e provës me një koleg.
 - [Java 3](java-03.md) për implementimin dhe rezultatet e kontrolleve.
-- [Java 4](java-04.md) për leximet nga PostgreSQL, verifikimet lokale dhe provat që mbeten në Neon.
+- [Java 4](java-04.md) për leximet nga PostgreSQL dhe verifikimet lokale e në Neon.
+- [Java 5](java-05.md) për hyrjen me GitHub, autorizimin dhe rezultatet e provave.
 
 ## Materialet e kursit
 
@@ -57,3 +82,4 @@ Për ta hapur build-in e prodhimit, ekzekuto `npm start` nga e njëjta dosje.
 - [Java 2 · RideShare, nga ideja te plani](https://arbenl.github.io/lendet/2026-2027/mobile/java-02/)
 - [Java 3 · Nga skica te tri faqe që punojnë](https://arbenl.github.io/lendet/2026-2027/mobile/java-03/)
 - [Java 4 · RideShare me të dhëna që ruhen](https://arbenl.github.io/lendet/2026-2027/mobile/java-04/)
+- [Java 5 · Hyrja dhe lejet](https://arbenl.github.io/lendet/2026-2027/mobile/java-05/)
