@@ -326,7 +326,8 @@ h2 {
   margin: 0;
 }
 
-.driver-form input[type="time"] {
+.driver-form input[type="time"],
+.meeting-form input[type="text"] {
   width: 100%;
   min-height: 44px;
   padding: 0.5rem 0.75rem;
@@ -335,4 +336,33 @@ h2 {
   background: var(--surface);
   color: var(--text);
   font: inherit;
+}
+
+.meeting-point {
+  padding-block: 1rem;
+  margin-block-end: 1rem;
+  border-block: 1px solid var(--border);
+}
+
+.meeting-point h3 {
+  margin: 0;
+}
+
+.meeting-form {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.meeting-form input[aria-invalid="true"] {
+  border-color: #a02c2c;
+}
+
+.meeting-note {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.meeting-error {
+  color: #8a2424;
+  font-size: 0.875rem;
 }

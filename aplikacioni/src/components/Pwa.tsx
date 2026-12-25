@@ -20,6 +20,8 @@ export default function Pwa() {
   const pathname = usePathname();
 
   useEffect(() => {
+    if (pathname === "/java-08-test") return;
+
     const kerkesa = new AbortController();
     let leximi: Promise<boolean> | undefined;
 
@@ -88,6 +90,8 @@ export default function Pwa() {
       worker?.removeEventListener("controllerchange", kontrollo);
     };
   }, [pathname, router]);
+
+  if (pathname === "/java-08-test") return null;
 
   return (
     <aside className="sync-status" aria-label="Gjendja e lidhjes">

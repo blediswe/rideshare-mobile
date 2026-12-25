@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import GabimDatabaze from "@/components/GabimDatabaze";
+import Vendtakimi from "@/components/Vendtakimi";
 import { gjejUdhetimin } from "@/lib/udhetimet";
 
 export const dynamic = "force-dynamic";
@@ -42,6 +43,7 @@ export default async function Detajet({ params }: PageProps<"/udhetimi/[id]">) {
             <dd>{udhetimi.vende}</dd>
           </div>
         </dl>
+        <Vendtakimi key={udhetimi.id} />
         {udhetimi.vende > 0 ? (
           <Link className="action action-primary" href={`/udhetimi/${id}/kerkesa`}>
           Kërko vend (simulim)
