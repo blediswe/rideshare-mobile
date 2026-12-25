@@ -7,12 +7,12 @@ Pas Commit dhe Push, hap formularin e lëndës për **Java 7** dhe vendos linkun
 ## Rasti im
 GitHub: blediswe
 Kodi: P7-137
-Skenari i zgjedhur (numri dhe titulli, nga Rastet 1–5): [PLOTËSO]
+Skenari i zgjedhur (numri dhe titulli, nga Rastet 1–5): 3 — Klikim apo rezervim
 ID i udhëtimit në projektin tim: [PLOTËSO]
-Të dhënat fiktive të rastit: Mitrovicë → AAB, 09:25, 3 vende. Ora për provën e re: 09:30.
+Të dhënat fiktive të rastit: Mitrovicë → AAB, 09:25, 3 vende. Ora për provën e re: 09:30. Rasti kufitar: 0 vende.
 
 ## Parashikimi
-[PLOTËSO] Para kodimit: çfarë pret në listë, detaje dhe te skenari që zgjodhe? Shkruaj me fjalët e tua.
+Epo, numri i vendeve të lira ulet me një dhe statusi i kërkesës mbetet në pritje derisa shoferi ta konfirmojë.
 
 ## Dy probleme
 1. [PLOTËSO] Çfarë pe dhe me cilët hapa e përsërite?
@@ -46,4 +46,4 @@ Vëzhgimi: [PLOTËSO]
 [PLOTËSO] Hyrja që ndryshoi kolegu, çfarë parashikove dhe pse doli ai rezultat. Nëse nuk e ke demonstruar ende, shkruaje qartë.
 
 ## Ndihma nga AI
-[PLOTËSO] Shëno ndihmën dhe çfarë verifikove vetë, ose: Nuk përdora AI.
+Parashikimin e shkrova vetë në anglisht. Codex e përktheu në shqip dhe plotësoi të dhënat e rastit në shabllon.
