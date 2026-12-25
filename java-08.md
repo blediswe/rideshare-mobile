@@ -46,7 +46,7 @@ Përdoruesi raportoi këto rezultate nga prova manuale në Edge.
 
 ## Çfarë mbetet për përmirësim
 
-Zgjedhja lokale rivendoset kur faqja ringarkohet. Prova në telefon fizik dhe verifikimi me koleg mbeten për t’u kryer.
+Në telefon fizik, aplikacioni mori vendndodhjen me saktësi të raportuar rreth 20 m dhe 31 m në dy matje të ndryshme. Pas bllokimit të lejes, u verifikua edhe alternativa manuale. Zgjedhja lokale rivendoset kur faqja ringarkohet. Verifikimi i veçantë me koleg mbetet për t'u kryer.
 
 ## Ndihma nga AI (Artificial Intelligence – inteligjencë artificiale)
 
@@ -59,3 +59,5 @@ Codex ndihmoi me komponentin, konfigurimin dhe skriptin e përkohshëm të kontr
 - Çfarë pashë realisht: rezultati i kontrollit lokal është te Kontrolli 4.
 - Skedari dhe funksioni që e shpjegojnë: `Vendtakimi.tsx`, funksioni `konfirmo`.
 - Çfarë kuptova ose korrigjova: `trim()` e kthen tekstin me hapësira në tekst bosh dhe validimi përfundon përpara përditësimit të zgjedhjes së konfirmuar.
+
+Pritshmëria e kontrollit automatik ishte që fusha me vetëm hapësira të refuzohej pa fshirë vendtakimin e konfirmuar më parë. Parashikimi i veçantë me koleg nuk është dokumentuar.

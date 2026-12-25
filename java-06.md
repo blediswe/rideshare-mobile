@@ -34,7 +34,7 @@ Përdoruesi verifikoi manualisht rrjedhën në Edge.
 2. Pas zgjedhjes së **Offline** te **Network** dhe ringarkimit të faqes, udhëtimet e ruajtura në cache mbetën të dukshme. Faqja shfaqi statusin offline dhe kohën e sinkronizimit të fundit. Butoni **Kërko vend** ishte i çaktivizuar.
 3. Pas rikthimit të lidhjes, aplikacioni u kthye në gjendjen online.
 
-Instalimi në telefon fizik mbetet për t’u kryer.
+Aplikacioni u instalua dhe u hap me sukses në një telefon fizik Android përmes adresës publike në Vercel.
 
 ## Ndihma nga AI
 

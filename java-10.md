@@ -33,7 +33,7 @@ Pa sesion, API-ja ktheu `401`. Pasagjeri që provoi të merrte vendim dhe shofer
 
 ## Prova me kolegun dhe puna e mbetur
 
-Prova manuale me koleg mbetet në pritje. Aplikimi i migrimit dhe prova me dy llogari në Neon presin miratim. Verifikimi i dy pranimeve për vendin e fundit përdori kërkesa HTTP paralele dhe një instancë lokale PGlite.
+Në versionin publik të RideShare, pasagjeri dërgoi një kërkesë dhe pa statusin Në pritje. Kërkesa u shfaq në panelin e shoferit pas rifreskimit manual. Për të përmirësuar përditësimin, u shtua rileximi pas rikthimit të fokusit dhe një njoftim vizual për kërkesat e reja. Korrigjimi kaloi provat automatike në Edge. Rikontrolli manual i korrigjimit në versionin publik mbetet për t'u kryer.
 
 ## Ndihma nga AI
 

@@ -38,13 +38,15 @@ Jepja skicën një kolegu dhe kërkoji të gjejë një udhëtim drejt AAB-së dh
 | Udhëtim me dy vende të lira | Kolegu hap detajet dhe dërgon kërkesën për një vend. Në fund identifikon statusin **Në pritje** dhe pret konfirmimin e shoferit. |
 | Udhëtim pa vende të lira | Kolegu dallon mesazhin **Nuk ka vende të lira**. Butoni është i çaktivizuar dhe rrjedha ndalet te detajet. |
 
-**Parashikimi im para provës** · [Shëno ku mendon se do të ndalet kolegu dhe si mendon se do ta kuptojë statusin **Në pritje**.]
+**Parashikimi im para provës** · Pritshmëria është që kolegu ta gjejë udhëtimin nga lista dhe të vazhdojë te detajet. Paqartësia kryesore mund të jetë dallimi ndërmjet dërgimit të kërkesës dhe konfirmimit të vendit.
 
 ## 7. Vëzhgimet dhe përmirësimi pas provës
 
-- **Kërkesa me vende të lira** · [Shëno hapat që ndoqi kolegu dhe ku pati paqartësi.]
-- **Udhëtimi pa vende të lira** · [Shëno si e dalloi kolegu që nuk mund të kërkonte vend.]
-- **Një ndryshim në skicë ose plan** · [Shëno çfarë ndryshove pas provës dhe cili vëzhgim të çoi te ndryshimi.]
+- **Kërkesa me vende të lira** · Në testimet e mëvonshme, rrjedha lista → detajet → kërkesa funksionoi dhe shfaqi statusin Në pritje.
+- **Udhëtimi pa vende të lira** · Testimet e aplikacionit konfirmuan që butoni i kërkesës ishte i çaktivizuar.
+- **Një ndryshim në skicë ose plan** · Në Javën 7 u përmirësua etiketa e butonit për të sqaruar që kërkesa ishte simulim. Më vonë, në Javën 10, u implementuan rezervimet reale.
+
+Prova e veçantë e skicës me koleg nuk është dokumentuar.
 
 ## 8. Ndihma nga AI
 

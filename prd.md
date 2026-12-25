@@ -13,10 +13,11 @@ Një student që kërkon udhëtim drejt AAB-së duhet të gjejë një nisje që 
 
 ## 2. Evidenca për t’u mbledhur
 
-1. [Pas bisedës së parë, shëno si e kërkon sot udhëtimin një pasagjer.]
-2. [Pas bisedës së dytë, shëno si i ofron sot vendet një shofer.]
-3. [Pas bisedës së tretë, shëno si e dallon studenti një kërkesë të dërguar nga një vend i konfirmuar.]
+1. Hipoteza për pasagjerin: studenti kërkon transport duke komunikuar me kolegët dhe duke krahasuar oraret e nisjes.
+2. Hipoteza për shoferin: shoferi informon kolegët për vendet e lira dhe konfirmon individualisht kërkesat.
+3. Hipoteza për konfirmimin: pasagjeri ka nevojë për një status të qartë që dallon kërkesën në pritje nga rezervimi i pranuar.
 
+Këto hipoteza nuk janë verifikuar ende përmes tri intervistave të dokumentuara.
 ## 3. Hipoteza e vlerës
 
 Nëse RideShare tregon nisjen, orën dhe vendet e lira në listë dhe e shfaq qartë statusin e kërkesës, pasagjeri mund të zgjedhë një udhëtim të përshtatshëm dhe të kuptojë kur e ka të konfirmuar vendin.

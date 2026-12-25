@@ -18,8 +18,13 @@ Në një kopje të izoluar zëvendësova `SET vende = vende - 1` me `SET vende =
 
 ## Prova 2 · Demoja publike
 
-Faqja hyrëse ktheu HTTP `200` dhe shfaqi listën me Klina. Prova manuale në telefon me dy sesione, SHA-ja e deploy-it dhe ekzekutimi në GitHub Actions mbeten në pritje. [Demoja publike](https://ridesharemobile.vercel.app)
+GitHub Actions ekzekutoi me sukses instalimin e paketave, testet automatike, lint, typecheck dhe build.
 
+Commit-i i verifikuar: `9931c87a1e4c05c503ce9b42a7bcaa46f2064284`.
+
+[Ekzekutimi i GitHub Actions](https://github.com/blediswe/rideshare-mobile/actions/runs/51862753838)
+
+Kontrolli i Vercel për të njëjtin commit rezultoi i suksesshëm.
 ## Prova 3 · Nisja dhe testimi
 
 [README](README.md#testet-dhe-build-i) përmban dosjen e projektit, komandat dhe konfigurimin. `npm test` përdor databazë në memorie dhe sesione të kontrolluara nga testi.

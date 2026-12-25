@@ -40,7 +40,7 @@ Pas korrigjimit, `npm run lint`, `npm run typecheck` dhe `npm run build` kaluan.
 
 ## Çfarë mbetet për përmirësim
 
-Ushtrimi mbulon shtimin e preferimeve. Migrimi në Neon dhe prova me një koleg mbeten për t’u kryer pas miratimit të konfigurimit.
+Funksionaliteti i preferimeve u provua edhe manualisht në Microsoft Edge me databazën Neon. Prova e veçantë me koleg mbetet për t'u kryer.
 
 ## Ndihma nga AI (Artificial Intelligence – inteligjencë artificiale)
 
