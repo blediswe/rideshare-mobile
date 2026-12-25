@@ -1,11 +1,8 @@
+import { eshteIdNumerike, kaOrigjineTeLejuar, pergjigjuPrivatisht as pergjigju } from "@/lib/api-private";
 import { idNgaSesioni } from "@/lib/auth";
 import { lexoKerkesen, lexoKerkesatEShoferit, shkruajKerkesen } from "@/lib/kerkesat";
 import { lexoProfilin } from "@/lib/lejet";
 import type { VeprimiIKerkeses } from "@/lib/llojet-kerkesat";
-
-function pergjigju(body: unknown, status = 200) {
-  return Response.json(body, { status, headers: { "Cache-Control": "private, no-store" } });
-}
 
 const paSesioni = "Hyr me GitHub për të përdorur kërkesat.";
 const paLeje = "Nuk ke leje për këtë veprim.";
@@ -18,12 +15,13 @@ export async function GET(request: Request) {
 
     const rideId = new URL(request.url).searchParams.get("rideId");
     const profili = await lexoProfilin(githubId);
-    if (profili?.roli !== (rideId === null ? "shofer" : "udhetar")) {
-      return pergjigju({ mesazhi: paLeje }, 403);
+    if (rideId === null) {
+      if (profili?.roli !== "shofer") return pergjigju({ mesazhi: paLeje }, 403);
+      return pergjigju(await lexoKerkesatEShoferit(githubId));
     }
-    if (rideId === null) return pergjigju(await lexoKerkesatEShoferit(githubId));
 
     const gjendja = await lexoKerkesen(rideId, githubId);
+    if (!gjendja && profili?.roli !== "udhetar") return pergjigju({ mesazhi: paLeje }, 403);
     return gjendja ? pergjigju(gjendja) : pergjigju({ mesazhi: "Udhëtimi mungon." }, 404);
   } catch {
     return pergjigju({ mesazhi: gabimDb }, 503);
@@ -32,11 +30,11 @@ export async function GET(request: Request) {
 
 function lexoVeprimin(body: unknown): VeprimiIKerkeses | null {
   if (!body || typeof body !== "object") return null;
-  if ("rideId" in body && typeof body.rideId === "string" && body.rideId.trim()) {
+  const fusha = Object.keys(body).length;
+  if (fusha === 1 && "rideId" in body && typeof body.rideId === "string" && body.rideId.trim()) {
     return { rideId: body.rideId };
   }
-  if ("requestId" in body && typeof body.requestId === "number" && Number.isInteger(body.requestId)
-    && body.requestId > 0 && body.requestId <= 2147483647 && "decision" in body
+  if (fusha === 2 && "requestId" in body && eshteIdNumerike(body.requestId) && "decision" in body
     && (body.decision === "accept" || body.decision === "reject")) {
     return { requestId: body.requestId, decision: body.decision };
   }
@@ -44,8 +42,7 @@ function lexoVeprimin(body: unknown): VeprimiIKerkeses | null {
 }
 
 export async function POST(request: Request) {
-  const origin = request.headers.get("origin");
-  if (!origin || !URL.canParse(origin) || new URL(origin).host !== request.headers.get("host")) {
+  if (!kaOrigjineTeLejuar(request)) {
     return pergjigju({ mesazhi: paLeje }, 403);
   }
 

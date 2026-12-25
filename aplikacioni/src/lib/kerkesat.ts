@@ -4,11 +4,11 @@ import type { GjendjaEKerkeses, UdhetimiMeKerkesa, VeprimiIKerkeses } from "./ll
 
 export async function lexoKerkesen(udhetimi: string, udhetari: string) {
   const [gjendja] = await getSql()`
-    SELECT r.vende, r.ora, k.statusi
+    SELECT r.vende, r.ora, k.statusi, k.id
     FROM rides r
-    JOIN profilet p ON p.github_id = ${udhetari} AND p.roli = 'udhetar'
+    JOIN profilet p ON p.github_id = ${udhetari}
     LEFT JOIN kerkesat k ON k.ride_id = r.id AND k.udhetari_id = p.github_id
-    WHERE r.id = ${udhetimi}
+    WHERE r.id = ${udhetimi} AND (p.roli = 'udhetar' OR k.id IS NOT NULL)
   ` as GjendjaEKerkeses[];
   return gjendja ?? null;
 }

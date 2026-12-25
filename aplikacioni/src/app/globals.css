@@ -117,6 +117,52 @@ h2 {
   outline-color: #b8dcc3;
 }
 
+.notifications {
+  position: relative;
+  font-size: 0.875rem;
+}
+
+.notifications summary {
+  gap: 0.35rem;
+  cursor: pointer;
+}
+
+.notifications summary span {
+  border-radius: 1rem;
+  padding-inline: 0.45rem;
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+.notification-list,
+.notification-toasts {
+  position: absolute;
+  inset-inline-end: 0;
+  z-index: 3;
+  width: min(19rem, calc(100vw - 2rem));
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+.notification-list {
+  max-height: 60vh;
+  overflow: auto;
+}
+
+.notification-item + .notification-item {
+  border-block-start: 1px solid var(--border);
+  padding-block-start: 0.75rem;
+}
+
+.notification-toasts {
+  position: fixed;
+  inset-block-start: 4.5rem;
+  inset-inline-end: 1rem;
+  pointer-events: none;
+}
+
 .page {
   padding-block: 1.5rem 2.5rem;
 }

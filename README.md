@@ -77,6 +77,8 @@ Hyr me GitHub, hap detajet e një udhëtimi dhe shtyp **Ruaj udhëtimin**. Ylli 
 
 Pas miratimit, apliko [schema-java10.sql](aplikacioni/schema-java10.sql) në databazën ku janë aplikuar skemat e Javës 4 dhe 5. Pasagjeri dërgon kërkesën nga detajet e udhëtimit dhe shoferi pronar vendos në `/panel`. Ekranet e kërkesave rilexojnë statusin dhe vendet çdo 5 sekonda dhe menjëherë pas rilidhjes. Vetëm pranimi ul numrin e vendeve.
 
+Pas Javës 10, [schema-java11.sql](aplikacioni/schema-java11.sql) shton njoftimet për vendimet e reja. Pasagjeri mund të ndjekë njoftimet dhe të hapë kërkesën nga **Njoftimet** në krye të faqes.
+
 ## Dokumentet
 
 - [Exit Ticket](exit-ticket.md) për problemin, përdoruesin kryesor dhe një veçori jashtë MVP-së.
@@ -87,6 +89,8 @@ Pas miratimit, apliko [schema-java10.sql](aplikacioni/schema-java10.sql) në dat
 - [Java 5](java-05.md) për hyrjen me GitHub, autorizimin dhe rezultatet e provave.
 - [Java 9](java-09.md) për preferimet optimiste dhe rezultatet e provave.
 - [Java 10](java-10.md) për kërkesat, sinkronizimin dhe rezultatet e provave.
+- [Java 11](java-11.md) për njoftimet personale dhe historinë e leximit.
+- [Java 12](java-12.md) për autorizimin, transaksionin dhe provën e vendit të fundit.
 
 ## Materialet e kursit
 
