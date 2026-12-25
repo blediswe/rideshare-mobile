@@ -1,7 +1,7 @@
-const cacheName = "rideshare-public-v1";
+const cacheName = "rideshare-public-v2";
 const publicList = "/api/udhetimet";
 const offlinePage = "/offline.html";
-const icons = ["/icons/icon-192.png", "/icons/icon-512.png"];
+const icons = ["/icons/favicon.png", "/icons/icon-192.png", "/icons/icon-512.png"];
 const publicAssets = [offlinePage, ...icons];
 
 self.addEventListener("install", (event) => {

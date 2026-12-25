@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import Njoftimet from "@/components/Njoftimet";
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   },
   description: "Udhëtime demonstruese drejt kampusit AAB.",
   icons: {
-    icon: "/icons/icon-192.png",
+    icon: { url: "/icons/favicon.png", sizes: "32x32", type: "image/png" },
     apple: "/icons/icon-192.png",
   },
 };
@@ -25,8 +26,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <header className="site-header">
           <div className="shell brand">
-            <span className="brand-mark" aria-hidden="true" />
-            <span>RideShare <span className="brand-campus">AAB</span></span>
+            <Link className="brand-home" href="/">
+              <Image className="brand-mark" src="/rideshare-logo.png" width={30} height={30} alt="" />
+              <span>RideShare <span className="brand-campus">AAB</span></span>
+            </Link>
             <Link className="panel-link" href="/panel">Paneli im</Link>
             <Njoftimet />
           </div>
