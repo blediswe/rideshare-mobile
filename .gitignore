@@ -65,10 +65,25 @@ web_modules/
 # Yarn Integrity file
 .yarn-integrity
 
-# dotenv environment variable files
+# Skedarët lokalë të mjedisit dhe kredencialet
 .env
 .env.*
+*.env
+*.env.*
+.envrc
+.envrc.*
+# Vetëm shablloni me vlera shembull mund të versionohet
 !.env.example
+secrets/
+.secrets/
+secrets.json
+secrets.yaml
+secrets.yml
+credentials.json
+*.key
+*.pem
+*.p12
+*.pfx
 
 # parcel-bundler cache (https://parceljs.org/)
 .cache
