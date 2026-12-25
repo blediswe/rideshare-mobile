@@ -366,3 +366,20 @@ h2 {
   color: #8a2424;
   font-size: 0.875rem;
 }
+
+.favorite-control {
+  margin-block-end: 1rem;
+}
+
+.favorite-button {
+  gap: 0.5rem;
+}
+
+.favorite-button span {
+  font-size: 1.125rem;
+}
+
+.favorite-status {
+  color: var(--muted);
+  font-size: 0.875rem;
+}

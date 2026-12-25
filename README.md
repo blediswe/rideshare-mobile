@@ -67,6 +67,12 @@ Pas rifreskimit, `/panel` tregon formularët për udhëtimet e atij shoferi. Ndr
 
 Në prodhim, cakto `NEXTAUTH_URL` te adresa HTTPS e aplikacionit dhe përdor një OAuth App për atë adresë, me callback `/api/auth/callback/github`. Vendos variablat e prodhimit te **Environment Variables** të projektit.
 
+## Udhëtimet e preferuara · Java 9
+
+Pas miratimit, apliko [schema-java09.sql](aplikacioni/schema-java09.sql) në të njëjtën databazë ku janë aplikuar skemat e Javës 4 dhe 5. Migrimi krijon tabelën `preferimet`. Çifti i përdoruesit dhe udhëtimit është çelësi primar i saj.
+
+Hyr me GitHub, hap detajet e një udhëtimi dhe shtyp **Ruaj udhëtimin**. Ylli dhe numri i preferimeve ndryshojnë gjatë ruajtjes. Pas konfirmimit nga serveri, preferimi shfaqet edhe pas rifreskimit. Nëse ruajtja dështon, përdor **Provo përsëri**. Service worker-i vazhdon të ruajë vetëm listën publike dhe skedarët për lexim offline.
+
 ## Dokumentet
 
 - [Exit Ticket](exit-ticket.md) për problemin, përdoruesin kryesor dhe një veçori jashtë MVP-së.
@@ -75,6 +81,7 @@ Në prodhim, cakto `NEXTAUTH_URL` te adresa HTTPS e aplikacionit dhe përdor nj�
 - [Java 3](java-03.md) për implementimin dhe rezultatet e kontrolleve.
 - [Java 4](java-04.md) për leximet nga PostgreSQL dhe verifikimet lokale e në Neon.
 - [Java 5](java-05.md) për hyrjen me GitHub, autorizimin dhe rezultatet e provave.
+- [Java 9](java-09.md) për preferimet optimiste dhe rezultatet e provave.
 
 ## Materialet e kursit
 

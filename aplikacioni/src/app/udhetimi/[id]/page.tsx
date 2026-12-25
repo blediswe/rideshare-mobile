@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import GabimDatabaze from "@/components/GabimDatabaze";
+import Preferimi from "@/components/Preferimi";
 import Vendtakimi from "@/components/Vendtakimi";
+import { idNgaSesioni } from "@/lib/auth";
+import { lexoPreferimet } from "@/lib/preferimet";
 import { gjejUdhetimin } from "@/lib/udhetimet";
 
 export const dynamic = "force-dynamic";
@@ -19,6 +22,9 @@ export default async function Detajet({ params }: PageProps<"/udhetimi/[id]">) {
   if (!udhetimi) {
     notFound();
   }
+
+  const githubId = await idNgaSesioni().catch(() => null);
+  const preferimet = githubId ? await lexoPreferimet(githubId, udhetimi.id).catch(() => null) : null;
 
   return (
     <>
@@ -43,7 +49,17 @@ export default async function Detajet({ params }: PageProps<"/udhetimi/[id]">) {
             <dd>{udhetimi.vende}</dd>
           </div>
         </dl>
-        <Vendtakimi key={udhetimi.id} />
+        {preferimet && <Preferimi key={`preferimi:${udhetimi.id}`} rideId={udhetimi.id} fillestare={preferimet} />}
+        {!githubId && <Link className="action action-outline favorite-control" href="/panel">Hyr për të ruajtur udhëtimin</Link>}
+        {githubId && !preferimet && (
+          <div className="favorite-control panel-stack">
+            <p role="status">Të preferuarat nuk u ngarkuan.</p>
+            <form method="get">
+              <button className="action action-outline" type="submit">Provo përsëri</button>
+            </form>
+          </div>
+        )}
+        <Vendtakimi key={`vendtakimi:${udhetimi.id}`} />
         {udhetimi.vende > 0 ? (
           <Link className="action action-primary" href={`/udhetimi/${id}/kerkesa`}>
           Kërko vend (simulim)
