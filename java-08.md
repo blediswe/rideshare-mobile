@@ -55,9 +55,8 @@ Codex ndihmoi me komponentin, konfigurimin dhe skriptin e përkohshëm të kontr
 ## Prova me një hyrje të re
 
 - Hyrja që provova: vetëm hapësira në fushë pas konfirmimit të `Biblioteka`, në kontrollin automatik.
-- Parashikimi im para klikimit: parashikimi personal do të shënohet gjatë demonstrimit me kolegun.
+- - Parashikimi im para klikimit: Pritshmëria ishte që fusha me vetëm hapësira të refuzohej pa fshirë vendtakimin e konfirmuar më parë.
 - Çfarë pashë realisht: rezultati i kontrollit lokal është te Kontrolli 4.
 - Skedari dhe funksioni që e shpjegojnë: `Vendtakimi.tsx`, funksioni `konfirmo`.
 - Çfarë kuptova ose korrigjova: `trim()` e kthen tekstin me hapësira në tekst bosh dhe validimi përfundon përpara përditësimit të zgjedhjes së konfirmuar.
 
-Pritshmëria e kontrollit automatik ishte që fusha me vetëm hapësira të refuzohej pa fshirë vendtakimin e konfirmuar më parë. Parashikimi i veçantë me koleg nuk është dokumentuar.

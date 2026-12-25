@@ -101,6 +101,9 @@ Testet thërrasin API-në e kërkesave me sesione fiktive dhe një databazë PGl
 - [Java 3](java-03.md) për implementimin dhe rezultatet e kontrolleve.
 - [Java 4](java-04.md) për leximet nga PostgreSQL dhe verifikimet lokale e në Neon.
 - [Java 5](java-05.md) për hyrjen me GitHub, autorizimin dhe rezultatet e provave.
+- [Java 6](java-06.md) për PWA dhe funksionimin offline.
+- [Java 7](java-07.md) për rastin personal dhe korrigjimin.
+- [Java 8](java-08.md) për vendndodhjen dhe vendtakimin.
 - [Java 9](java-09.md) për preferimet optimiste dhe rezultatet e provave.
 - [Java 10](java-10.md) për kërkesat, sinkronizimin dhe rezultatet e provave.
 - [Java 11](java-11.md) për njoftimet personale dhe historinë e leximit.

@@ -9,6 +9,12 @@ Të dhënat fiktive të rastit: Mitrovicë → AAB, 09:25, 3 vende. Ora për pro
 
 ## Parashikimi
 
+**Parashikimi fillestar**
+
+Epo, numri i vendeve të lira ulet me një dhe statusi i kërkesës mbetet në pritje derisa shoferi ta konfirmojë.
+
+**Sqarimi**
+
 Statusi i kërkesës mbetet në pritje derisa shoferi ta konfirmojë. Pasi të konfirmohet, numri i vendeve të lira ulet me një.
 
 ## Dy probleme

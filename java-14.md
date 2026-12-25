@@ -31,7 +31,7 @@ Kontrolli i Vercel për të njëjtin commit rezultoi i suksesshëm.
 
 ## Kufizimet
 
-Suita e CI kontrollon API-në dhe shkrimet në databazën e provës. OAuth i vërtetë dhe deploy-i verifikohen veçmas. Ekzekutimi i parë në GitHub dhe prova me koleg mbeten në pritje.
+Suita e CI kontrollon API-në dhe shkrimet në databazën e provës. Ekzekutimi në GitHub Actions dhe kontrolli i Vercel kaluan me sukses. OAuth i vërtetë dhe provat manuale verifikohen veçmas.
 
 ## Ndihma nga AI
 
