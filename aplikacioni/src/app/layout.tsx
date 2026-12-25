@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import "./globals.css";
 
@@ -18,6 +19,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <div className="shell brand">
             <span className="brand-mark" aria-hidden="true" />
             <span>RideShare <span className="brand-campus">AAB</span></span>
+            <Link className="panel-link" href="/panel">Paneli im</Link>
           </div>
         </header>
         <main className="shell page">{children}</main>
