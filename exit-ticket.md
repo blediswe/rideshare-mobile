@@ -1,10 +1,12 @@
 # Exit Ticket · Java 1 · AAB RideShare Mobile
 
-**Studenti/ja** · [Emri dhe mbiemri]
+**Studentja** · Blendiona Dallaveraj
+**GitHub** · blediswe
+
 
 ## 1. Problemi
 
-Kur një student i AAB-së kërkon udhëtim për në kampus, i duhet të gjejë një shofer që niset në orën e përshtatshme dhe ka ende vend të lirë.
+Kur një student i AAB-së kërkon udhëtim për në kampus, i duhet të gjejë një shofer që niset në orën e përshtatshme dhe ka ende vend të lirë. 
 
 ## 2. Përdoruesi kryesor
 

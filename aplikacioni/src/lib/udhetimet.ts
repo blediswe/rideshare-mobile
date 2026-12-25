@@ -1,3 +1,5 @@
+import { getSql } from "./db";
+
 export type Udhetimi = {
   id: string;
   nisja: string;
@@ -8,36 +10,36 @@ export type Udhetimi = {
   vendtakimi: string;
 };
 
-export const udhetimet: readonly Udhetimi[] = [
-  {
-    id: "1",
-    nisja: "Prishtinë",
-    destinacioni: "AAB",
-    ora: "08:00",
-    vende: 2,
-    shoferi: "Besa",
-    vendtakimi: "Te hyrja e stacionit të autobusëve",
-  },
-  {
-    id: "2",
-    nisja: "Klina",
-    destinacioni: "AAB",
-    ora: "08:15",
-    vende: 1,
-    shoferi: "Dreni",
-    vendtakimi: "Te stacioni kryesor",
-  },
-  {
-    id: "3",
-    nisja: "Pejë",
-    destinacioni: "AAB",
-    ora: "07:30",
-    vende: 0,
-    shoferi: "Arta",
-    vendtakimi: "Te hyrja e stacionit të trenit",
-  },
-];
+type Rezultati<T> = { ok: true; teDhenat: T } | { ok: false };
+
+async function lexo<T>(pyetja: (sql: ReturnType<typeof getSql>) => Promise<T>): Promise<Rezultati<T>> {
+  try {
+    return { ok: true, teDhenat: await pyetja(getSql()) };
+  } catch {
+    return { ok: false };
+  }
+}
+
+export function lexoUdhetimet() {
+  return lexo(async (sql) => {
+    const rreshtat = await sql`
+      SELECT id, nisja, destinacioni, ora, vende, shoferi, vendtakimi
+      FROM rides
+      ORDER BY id
+    `;
+
+    return rreshtat as Udhetimi[];
+  });
+}
 
 export function gjejUdhetimin(id: string) {
-  return udhetimet.find((udhetimi) => udhetimi.id === id);
+  return lexo<Udhetimi | null>(async (sql) => {
+    const [udhetimi] = (await sql`
+      SELECT id, nisja, destinacioni, ora, vende, shoferi, vendtakimi
+      FROM rides
+      WHERE id = ${id}
+    `) as Udhetimi[];
+
+    return udhetimi ?? null;
+  });
 }

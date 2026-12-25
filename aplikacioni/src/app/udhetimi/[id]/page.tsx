@@ -1,13 +1,20 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import GabimDatabaze from "@/components/GabimDatabaze";
 import { gjejUdhetimin } from "@/lib/udhetimet";
 
+export const dynamic = "force-dynamic";
 export const metadata = { title: "Detajet e udhëtimit" };
 
 export default async function Detajet({ params }: PageProps<"/udhetimi/[id]">) {
   const { id } = await params;
-  const udhetimi = gjejUdhetimin(id);
+  const rezultati = await gjejUdhetimin(id);
 
+  if (!rezultati.ok) {
+    return <GabimDatabaze />;
+  }
+
+  const udhetimi = rezultati.teDhenat;
   if (!udhetimi) {
     notFound();
   }
