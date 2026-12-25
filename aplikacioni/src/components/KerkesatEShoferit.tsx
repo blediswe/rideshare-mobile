@@ -1,10 +1,37 @@
 "use client";
 
+import { useCallback, useRef, useState } from "react";
 import { statusetEKerkeses, type UdhetimiMeKerkesa } from "@/lib/llojet-kerkesat";
+import ToastNjoftimi from "./ToastNjoftimi";
 import { useKerkesat } from "./useKerkesat";
 
+type NjoftimShoferi = { id: number; mesazhi: string };
+
 export default function KerkesatEShoferit() {
-  const { gjendja, lidhja, mesazhi, dukeRuajtur, dergo } = useKerkesat<UdhetimiMeKerkesa[]>();
+  const tePara = useRef<Set<number> | null>(null);
+  const [njoftimet, setNjoftimet] = useState<NjoftimShoferi[]>([]);
+  const largo = useCallback((id: number) => setNjoftimet((aktuale) => aktuale.filter((njoftimi) => njoftimi.id !== id)), []);
+  const { gjendja, lidhja, mesazhi, dukeRuajtur, dergo } = useKerkesat<UdhetimiMeKerkesa[]>(undefined, (udhetimet) => {
+    if (!udhetimet) {
+      tePara.current = null;
+      setNjoftimet([]);
+      return;
+    }
+
+    const leximiFillestar = tePara.current === null;
+    const historia = (tePara.current ??= new Set());
+    const teReja: NjoftimShoferi[] = [];
+    for (const { nisja, destinacioni, kerkesat } of udhetimet) {
+      for (const { id, statusi } of kerkesat) {
+        if (!leximiFillestar && statusi === "pending" && !historia.has(id)) {
+          teReja.push({ id, mesazhi: `Kërkesë e re për ${nisja} → ${destinacioni}` });
+        }
+        historia.add(id);
+      }
+    }
+
+    if (teReja.length) setNjoftimet((aktuale) => [...aktuale, ...teReja]);
+  });
   const bllokuar = dukeRuajtur || Boolean(lidhja);
 
   return (
@@ -17,6 +44,9 @@ export default function KerkesatEShoferit() {
         {dukeRuajtur && <p>Po ruhet vendimi…</p>}
       </div>
       {mesazhi && <p className="panel" role="alert">{mesazhi}</p>}
+      <div className="notification-toasts">
+        {njoftimet.map(({ id, mesazhi }) => <ToastNjoftimi key={id} id={id} mesazhi={mesazhi} largo={largo} />)}
+      </div>
       {gjendja?.map((udhetimi) => (
         <article className="panel panel-stack" key={udhetimi.id}>
           <h3>{udhetimi.nisja} → {udhetimi.destinacioni}</h3>

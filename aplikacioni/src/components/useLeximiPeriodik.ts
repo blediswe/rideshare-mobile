@@ -5,7 +5,7 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 const offline = "Je offline. Gjendja mund të ketë ndryshuar.";
 const gabimLeximi = "Gjendja nuk u përditësua. Po provojmë përsëri.";
 
-export function useLeximiPeriodik<T>(endpoint: string, pasLeximit?: (gjendja: T | null) => void) {
+export function useLeximiPeriodik<T>(endpoint: string, pasLeximit?: (gjendja: T | null) => void, rifreskoNeFokus = false) {
   const [gjendja, setGjendja] = useState<T | null>(null);
   const [lidhja, setLidhja] = useState("");
   const rifresko = useRef<() => Promise<void>>(async () => {});
@@ -64,6 +64,7 @@ export function useLeximiPeriodik<T>(endpoint: string, pasLeximit?: (gjendja: T 
     const intervali = window.setInterval(lexo, 5000);
     window.addEventListener("online", rilexo);
     window.addEventListener("offline", shfaqOffline);
+    if (rifreskoNeFokus) window.addEventListener("focus", lexo);
     const nisja = window.setTimeout(() => {
       if (!navigator.onLine) shfaqOffline();
     }, 0);
@@ -74,9 +75,10 @@ export function useLeximiPeriodik<T>(endpoint: string, pasLeximit?: (gjendja: T 
       window.clearInterval(intervali);
       window.removeEventListener("online", rilexo);
       window.removeEventListener("offline", shfaqOffline);
+      if (rifreskoNeFokus) window.removeEventListener("focus", lexo);
       rifresko.current = async () => {};
     };
-  }, [endpoint]);
+  }, [endpoint, rifreskoNeFokus]);
 
   return { gjendja, lidhja, rifresko };
 }

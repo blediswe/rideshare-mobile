@@ -7,9 +7,9 @@ import { useLeximiPeriodik } from "./useLeximiPeriodik";
 const api = "/api/kerkesat";
 const gabimRuajtjeje = "Veprimi nuk u konfirmua. Kontrollo gjendjen dhe provo përsëri.";
 
-export function useKerkesat<T>(rideId?: string) {
+export function useKerkesat<T>(rideId?: string, pasLeximit?: (gjendja: T | null) => void) {
   const endpoint = rideId === undefined ? api : `${api}?rideId=${encodeURIComponent(rideId)}`;
-  const { gjendja, lidhja, rifresko } = useLeximiPeriodik<T>(endpoint);
+  const { gjendja, lidhja, rifresko } = useLeximiPeriodik<T>(endpoint, pasLeximit, rideId === undefined);
   const [mesazhi, setMesazhi] = useState("");
   const [dukeRuajtur, setDukeRuajtur] = useState(false);
   const shkrimi = useRef(false);

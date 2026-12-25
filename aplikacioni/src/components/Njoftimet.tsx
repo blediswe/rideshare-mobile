@@ -1,7 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
+import ToastNjoftimi from "./ToastNjoftimi";
 import { useLeximiPeriodik } from "./useLeximiPeriodik";
 
 type Njoftimi = {
@@ -18,14 +19,6 @@ const mesazhiHapjes = "Njoftimi nuk u hap. Provo përsëri.";
 
 function pergjigjja(njoftimi: Njoftimi) {
   return `Kërkesa K-${njoftimi.kerkesa_id} u ${njoftimi.statusi === "accepted" ? "pranua" : "refuzua"}.`;
-}
-
-function Toast({ njoftimi, largo }: { njoftimi: Njoftimi; largo: (id: number) => void }) {
-  useEffect(() => {
-    const timer = window.setTimeout(() => largo(njoftimi.id), 5000);
-    return () => window.clearTimeout(timer);
-  }, [njoftimi.id, largo]);
-  return <p className="panel" role="status" data-njoftimi={njoftimi.id}>{pergjigjja(njoftimi)}</p>;
 }
 
 export default function Njoftimet() {
@@ -105,7 +98,9 @@ export default function Njoftimet() {
         </div>
       </details>
       <div className="notification-toasts" hidden={Boolean(lidhja)}>
-        {toast.map((njoftimi) => <Toast key={njoftimi.id} njoftimi={njoftimi} largo={largo} />)}
+        {toast.map((njoftimi) => (
+          <ToastNjoftimi key={njoftimi.id} id={njoftimi.id} mesazhi={pergjigjja(njoftimi)} largo={largo} />
+        ))}
       </div>
     </>
   );
