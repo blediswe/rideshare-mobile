@@ -1,0 +1,95 @@
+{
+  "baseCommit": "88feee1",
+  "conditions": {
+    "url": "http://127.0.0.1:3413/",
+    "lighthouseVersion": "13.0.1",
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "formFactor": "mobile",
+    "screenEmulation": {
+      "mobile": true,
+      "width": 375,
+      "height": 812,
+      "deviceScaleFactor": 2,
+      "disabled": false
+    },
+    "throttlingMethod": "simulate",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "disableStorageReset": false,
+    "mode": "navigation"
+  },
+  "reports": {
+    "before": [
+      {
+        "auditTime": "2026-12-25T22:44:31.562Z",
+        "cls": 0,
+        "lcpMs": 2152.8951,
+        "performanceScore": 0.98,
+        "layoutShifts": []
+      },
+      {
+        "auditTime": "2026-12-25T22:45:30.252Z",
+        "cls": 0.2057027224534285,
+        "lcpMs": 2013.7556,
+        "performanceScore": 0.89,
+        "layoutShifts": [
+          {
+            "selector": "body > main.shell > ul.ride-list",
+            "score": 0.2057027224534285
+          }
+        ]
+      },
+      {
+        "auditTime": "2026-12-25T22:46:28.969Z",
+        "cls": 0.2057027224534285,
+        "lcpMs": 1577.2452,
+        "performanceScore": 0.88,
+        "layoutShifts": [
+          {
+            "selector": "body > main.shell > ul.ride-list",
+            "score": 0.2057027224534285
+          }
+        ]
+      }
+    ],
+    "after": [
+      {
+        "auditTime": "2026-12-25T22:50:45.380Z",
+        "cls": 0,
+        "lcpMs": 1643.9831,
+        "performanceScore": 0.99,
+        "layoutShifts": []
+      },
+      {
+        "auditTime": "2026-12-25T22:51:44.350Z",
+        "cls": 0,
+        "lcpMs": 1578.9341,
+        "performanceScore": 0.99,
+        "layoutShifts": []
+      },
+      {
+        "auditTime": "2026-12-25T22:52:43.258Z",
+        "cls": 0,
+        "lcpMs": 2240.2054,
+        "performanceScore": 0.98,
+        "layoutShifts": []
+      }
+    ]
+  },
+  "medians": {
+    "before": {
+      "cls": 0.2057027224534285,
+      "lcpMs": 2013.7556
+    },
+    "after": {
+      "cls": 0,
+      "lcpMs": 1643.9831
+    }
+  }
+}

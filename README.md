@@ -1,12 +1,12 @@
 # AAB RideShare Mobile
 
-RideShare është projekti i ushtrimeve të lëndës **Programimi për Pajisje Mobile**, Kolegji AAB, 2026/2027. PWA-ja e planifikuar u mundëson studentëve të gjejnë udhëtime drejt AAB-së dhe të kërkojnë një vend nga një shofer që ofron vende të lira. Milestone 01 përmban dokumentacionin e javëve 1–2.
+RideShare është PWA-ja e ushtrimeve të lëndës **Programimi për Pajisje Mobile**, Kolegji AAB, 2026/2027. Studentët gjejnë udhëtime drejt AAB-së dhe u kërkojnë shoferëve vende të lira. [Demoja publike](https://ridesharemobile.vercel.app)
 
 ## Rrjedha e MVP-së
 
 1. Pasagjeri hap **listën e udhëtimeve** dhe krahason nisjen, orën dhe vendet e lira.
 2. Te **detajet e udhëtimit**, pasagjeri kontrollon pikën e takimit dhe zgjedh **Kërko një vend** kur ka vende të lira.
-3. Ekrani **Kërkesa në pritje** i tregon pasagjerit se kërkesa është dërguar. Statusi ndryshon në **E konfirmuar** pasi shoferi i udhëtimit e pranon.
+3. Kërkesa shfaqet **Në pritje** derisa shoferi pronar të vendosë. Statusi bëhet **Pranuar** ose **Refuzuar**, dhe pasagjeri merr njoftim.
 
 Pagesat, hartat në kohë reale dhe chat-i janë jashtë MVP-së.
 
@@ -79,6 +79,20 @@ Pas miratimit, apliko [schema-java10.sql](aplikacioni/schema-java10.sql) në dat
 
 Pas Javës 10, [schema-java11.sql](aplikacioni/schema-java11.sql) shton njoftimet për vendimet e reja. Pasagjeri mund të ndjekë njoftimet dhe të hapë kërkesën nga **Njoftimet** në krye të faqes.
 
+## Testet dhe build-i
+
+Nga `aplikacioni/` me Node.js 24, përdor të njëjtën renditje si [GitHub Actions](.github/workflows/kontrolli.yml).
+
+```sh
+npm ci
+npm test
+npm run lint
+npm run typecheck
+npm run build
+```
+
+Testet thërrasin API-në e kërkesave me sesione fiktive dhe një databazë PGlite në memorie. Kontrollojnë pranimin, `409` kur vendi është zënë dhe `403` për shoferin jopronar. `npm run start` nis build-in lokal me konfigurimin e aplikacionit të përshkruar më sipër.
+
 ## Dokumentet
 
 - [Exit Ticket](exit-ticket.md) për problemin, përdoruesin kryesor dhe një veçori jashtë MVP-së.
@@ -91,6 +105,9 @@ Pas Javës 10, [schema-java11.sql](aplikacioni/schema-java11.sql) shton njoftime
 - [Java 10](java-10.md) për kërkesat, sinkronizimin dhe rezultatet e provave.
 - [Java 11](java-11.md) për njoftimet personale dhe historinë e leximit.
 - [Java 12](java-12.md) për autorizimin, transaksionin dhe provën e vendit të fundit.
+- [Java 13](java-13.md) për matjet mobile Lighthouse dhe kontrollin pas optimizimit.
+- [Java 14](java-14.md) për testet e pranimit, defektin provues dhe CI.
+- [Java 15](java-15.md) për rrjedhën e demos, vendimet teknike dhe mbrojtjen.
 
 ## Materialet e kursit
 
