@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="sq">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17382a">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon-192.png">
+  <title>Lista offline · AAB RideShare</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f3f6f3;
+      color: #192c23;
+      font: 1rem/1.5 system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+    .shell {
+      width: 100%;
+      max-width: 36rem;
+      margin-inline: auto;
+      padding-inline: clamp(1rem, 4vw, 1.5rem);
+    }
+    header {
+      background: #17382a;
+      color: #fff;
+    }
+    header .shell {
+      display: flex;
+      min-height: 4rem;
+      align-items: center;
+      font-size: 1.125rem;
+      font-weight: 700;
+    }
+    main { padding-block: 1.5rem 2.5rem; }
+    h1, h2, p { margin: 0; }
+    h1 {
+      margin-block-end: 1rem;
+      font-size: clamp(1.625rem, 5.5vw, 2rem);
+      line-height: 1.2;
+    }
+    h2 {
+      font-size: 1.375rem;
+      line-height: 1.2;
+    }
+    .panel {
+      padding: 1rem;
+      border: 1px solid #d6dfd8;
+      border-radius: 0.875rem;
+      background: #fff;
+    }
+    .status > p + p, article > p {
+      margin-block-start: 0.375rem;
+      color: #4d6057;
+    }
+    .note {
+      margin-block: 0.75rem;
+      color: #4d6057;
+    }
+    ul {
+      display: grid;
+      gap: 0.75rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .action {
+      display: flex;
+      min-width: 44px;
+      min-height: 44px;
+      width: 100%;
+      align-items: center;
+      justify-content: center;
+      margin-block-start: 0.75rem;
+      padding: 0.5rem 1rem;
+      border: 1px solid #a2bcac;
+      border-radius: 0.5rem;
+      background: #fff;
+      color: #134632;
+      font: inherit;
+      font-weight: 650;
+      text-align: center;
+    }
+    button:disabled {
+      background: #e8ece9;
+      color: #4d6057;
+    }
+    a { text-underline-offset: 0.18em; }
+    :focus-visible {
+      outline: 3px solid #1b6246;
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <header><div class="shell">RideShare AAB</div></header>
+  <main class="shell">
+    <h1>Lista offline</h1>
+    <div class="panel status" role="status">
+      <p id="connection">Po kontrollohet lista.</p>
+      <p>Sinkronizimi i fundit <time id="saved-at">—</time></p>
+    </div>
+    <p class="note">Lista është vetëm për lexim. Vendet mund të kenë ndryshuar. Asnjë rezervim nuk është konfirmuar.</p>
+    <ul id="trips" role="list"></ul>
+    <button class="action" type="button" disabled>Kërko vend</button>
+    <button class="action" id="refresh" type="button">Rifresko listën</button>
+    <a class="action" href="/">Hap aplikacionin</a>
+  </main>
+  <script>
+    const connection = document.getElementById("connection");
+    const savedAt = document.getElementById("saved-at");
+    const list = document.getElementById("trips");
+    const refresh = document.getElementById("refresh");
+    let hasList = false;
+    let reading;
+
+    function showTrips(trips) {
+      const cards = trips.map((trip) => {
+        const item = document.createElement("li");
+        const card = document.createElement("article");
+        card.className = "panel";
+        const heading = document.createElement("h2");
+        heading.textContent = trip.nisja + " → " + trip.destinacioni;
+        const summary = document.createElement("p");
+        const time = document.createElement("time");
+        time.dateTime = trip.ora;
+        time.textContent = trip.ora;
+        summary.append(time, " · " + trip.vende + (trip.vende === 1 ? " vend i lirë" : " vende të lira"));
+        const meetingPoint = document.createElement("p");
+        meetingPoint.textContent = trip.vendtakimi;
+        card.append(heading, summary, meetingPoint);
+        item.append(card);
+        return item;
+      });
+
+      if (cards.length === 0) {
+        const empty = document.createElement("li");
+        empty.className = "panel";
+        empty.textContent = "Nuk ka udhëtime për momentin.";
+        cards.push(empty);
+      }
+      list.replaceChildren(...cards);
+      hasList = true;
+    }
+
+    async function readList() {
+      refresh.disabled = true;
+      try {
+        const response = await fetch("/api/udhetimet", {
+          cache: "no-store",
+          credentials: "omit",
+          redirect: "error",
+        });
+        if (!response.ok) throw new Error("Lista nuk u lexua");
+        const { trips } = await response.json();
+        showTrips(trips);
+
+        const timestamp = response.headers.get("X-RideShare-Saved-At");
+        if (timestamp && Number.isFinite(Date.parse(timestamp))) {
+          savedAt.dateTime = timestamp;
+          savedAt.textContent = new Date(timestamp).toLocaleString("sq-AL", { hour12: false });
+        }
+
+        if (!navigator.onLine) {
+          connection.textContent = "Pa internet · Lista e fundit e ruajtur";
+        } else if (response.headers.get("X-RideShare-Source") === "cache") {
+          connection.textContent = "Serveri nuk u arrit. Po shfaqet lista e fundit e ruajtur.";
+        } else {
+          connection.textContent = "Online · Lista erdhi nga serveri";
+        }
+      } catch {
+        const status = navigator.onLine ? "Serveri nuk u arrit." : "Pa internet.";
+        connection.textContent = status + (hasList
+          ? " Lista në ekran është e mëparshme."
+          : " Ende nuk ka listë të ruajtur. Hape aplikacionin me internet.");
+      } finally {
+        refresh.disabled = false;
+      }
+    }
+
+    function load() {
+      reading ??= readList().finally(() => { reading = undefined; });
+      return reading;
+    }
+
+    refresh.addEventListener("click", load);
+    window.addEventListener("offline", () => {
+      connection.textContent = hasList ? "Pa internet · Lista mund të jetë e vjetër" : "Pa internet.";
+    });
+    window.addEventListener("online", async () => {
+      connection.textContent = "Po sinkronizohet lista.";
+      if (reading) await reading;
+      void load();
+    });
+    void load();
+  </script>
+</body>
+</html>

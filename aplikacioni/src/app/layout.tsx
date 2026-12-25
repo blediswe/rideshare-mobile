@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import Pwa from "@/components/Pwa";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -9,7 +10,13 @@ export const metadata: Metadata = {
     template: "%s · AAB RideShare",
   },
   description: "Udhëtime demonstruese drejt kampusit AAB.",
+  icons: {
+    icon: "/icons/icon-192.png",
+    apple: "/icons/icon-192.png",
+  },
 };
+
+export const viewport: Viewport = { themeColor: "#17382a" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -22,7 +29,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <Link className="panel-link" href="/panel">Paneli im</Link>
           </div>
         </header>
-        <main className="shell page">{children}</main>
+        <main className="shell page">
+          <Pwa />
+          {children}
+        </main>
       </body>
     </html>
   );

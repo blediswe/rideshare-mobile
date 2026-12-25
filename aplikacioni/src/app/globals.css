@@ -121,6 +121,30 @@ h2 {
   padding-block: 1.5rem 2.5rem;
 }
 
+.sync-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  margin-block-end: 1rem;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.sync-status a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--accent-dark);
+  font-weight: 650;
+  text-underline-offset: 0.18em;
+}
+
 .ride-list {
   display: grid;
   gap: 0.75rem;
