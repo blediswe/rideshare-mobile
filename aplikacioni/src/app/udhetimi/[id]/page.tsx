@@ -44,7 +44,7 @@ export default async function Detajet({ params }: PageProps<"/udhetimi/[id]">) {
         </dl>
         {udhetimi.vende > 0 ? (
           <Link className="action action-primary" href={`/udhetimi/${id}/kerkesa`}>
-            Kërko vend
+          Kërko vend (simulim)
           </Link>
         ) : (
           <button className="action action-primary" type="button" disabled>
