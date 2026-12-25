@@ -29,7 +29,7 @@ Nëse `aplikacioni/.env.local` mungon, krijoje duke kopjuar `aplikacioni/.env.ex
 npm run dev
 ```
 
-Hap `http://localhost:3000`. Lista dhe detajet lexojnë tabelën `rides` në server. Pas një ndryshimi në Neon, rifresko faqet për të parë vlerën e re. **Kërko vend** hap ekranin e simuluar **Në pritje**.
+Hap `http://localhost:3000`. Lista dhe detajet lexojnë tabelën `rides` në server. **Kërko vend** hap ekranin ku pasagjeri i kyçur mund të dërgojë dhe ndjekë kërkesën.
 
 Për konfigurim në Vercel, përdor `aplikacioni` si **Root Directory** dhe cakto `DATABASE_URL` te **Environment Variables** të projektit. [Udhëzimet e kursit për Neon](https://arbenl.github.io/lendet/2026-2027/mobile/java-04/ushtrimet.html)
 
@@ -63,7 +63,7 @@ WHERE id = '2' AND shofer_id IS NULL
 COMMIT;
 ```
 
-Pas rifreskimit, `/panel` tregon formularët për udhëtimet e atij shoferi. Ndryshimi i orës verifikohet në server me identitetin nga sesioni dhe rolin e pronësinë aktuale nga databaza. Sesioni ruhet në cookie-n e NextAuth. Lista, detajet dhe simulimi i kërkesës hapen edhe pa hyrje.
+Pas rifreskimit, `/panel` tregon formularët për udhëtimet e atij shoferi. Ndryshimi i orës verifikohet në server me identitetin nga sesioni dhe rolin e pronësinë aktuale nga databaza. Sesioni ruhet në cookie-n e NextAuth. Lista dhe detajet hapen edhe pa hyrje.
 
 Në prodhim, cakto `NEXTAUTH_URL` te adresa HTTPS e aplikacionit dhe përdor një OAuth App për atë adresë, me callback `/api/auth/callback/github`. Vendos variablat e prodhimit te **Environment Variables** të projektit.
 
@@ -72,6 +72,10 @@ Në prodhim, cakto `NEXTAUTH_URL` te adresa HTTPS e aplikacionit dhe përdor nj�
 Pas miratimit, apliko [schema-java09.sql](aplikacioni/schema-java09.sql) në të njëjtën databazë ku janë aplikuar skemat e Javës 4 dhe 5. Migrimi krijon tabelën `preferimet`. Çifti i përdoruesit dhe udhëtimit është çelësi primar i saj.
 
 Hyr me GitHub, hap detajet e një udhëtimi dhe shtyp **Ruaj udhëtimin**. Ylli dhe numri i preferimeve ndryshojnë gjatë ruajtjes. Pas konfirmimit nga serveri, preferimi shfaqet edhe pas rifreskimit. Nëse ruajtja dështon, përdor **Provo përsëri**. Service worker-i vazhdon të ruajë vetëm listën publike dhe skedarët për lexim offline.
+
+## Kërkesat për vend dhe sinkronizimi
+
+Pas miratimit, apliko [schema-java10.sql](aplikacioni/schema-java10.sql) në databazën ku janë aplikuar skemat e Javës 4 dhe 5. Pasagjeri dërgon kërkesën nga detajet e udhëtimit dhe shoferi pronar vendos në `/panel`. Ekranet e kërkesave rilexojnë statusin dhe vendet çdo 5 sekonda dhe menjëherë pas rilidhjes. Vetëm pranimi ul numrin e vendeve.
 
 ## Dokumentet
 
@@ -82,6 +86,7 @@ Hyr me GitHub, hap detajet e një udhëtimi dhe shtyp **Ruaj udhëtimin**. Ylli 
 - [Java 4](java-04.md) për leximet nga PostgreSQL dhe verifikimet lokale e në Neon.
 - [Java 5](java-05.md) për hyrjen me GitHub, autorizimin dhe rezultatet e provave.
 - [Java 9](java-09.md) për preferimet optimiste dhe rezultatet e provave.
+- [Java 10](java-10.md) për kërkesat, sinkronizimin dhe rezultatet e provave.
 
 ## Materialet e kursit
 

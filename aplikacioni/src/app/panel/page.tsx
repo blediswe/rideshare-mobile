@@ -1,5 +1,6 @@
 import GabimDatabaze from "@/components/GabimDatabaze";
 import Hyrja from "@/components/Hyrja";
+import KerkesatEShoferit from "@/components/KerkesatEShoferit";
 import { idNgaSesioni, merrKonfiguriminAuth } from "@/lib/auth";
 import { lexoProfilin, lexoUdhetimetEPronarit } from "@/lib/lejet";
 import { ruajOren } from "./actions";
@@ -75,6 +76,7 @@ export default async function Paneli({ searchParams }: PageProps<"/panel">) {
             ))}
           </section>
         )}
+        {profili?.roli === "shofer" && <KerkesatEShoferit />}
       </div>
     </>
   );

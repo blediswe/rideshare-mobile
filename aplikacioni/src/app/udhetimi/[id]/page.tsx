@@ -60,9 +60,9 @@ export default async function Detajet({ params }: PageProps<"/udhetimi/[id]">) {
           </div>
         )}
         <Vendtakimi key={`vendtakimi:${udhetimi.id}`} />
-        {udhetimi.vende > 0 ? (
+        {udhetimi.vende > 0 || githubId ? (
           <Link className="action action-primary" href={`/udhetimi/${id}/kerkesa`}>
-          Kërko vend (simulim)
+            {udhetimi.vende > 0 ? "Kërko vend" : "Shiko kërkesën"}
           </Link>
         ) : (
           <button className="action action-primary" type="button" disabled>

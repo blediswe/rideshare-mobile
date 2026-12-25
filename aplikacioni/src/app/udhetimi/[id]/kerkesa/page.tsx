@@ -1,10 +1,13 @@
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import GabimDatabaze from "@/components/GabimDatabaze";
+import KerkesaEPasagjerit from "@/components/KerkesaEPasagjerit";
+import { idNgaSesioni } from "@/lib/auth";
+import { lexoProfilin } from "@/lib/lejet";
 import { gjejUdhetimin } from "@/lib/udhetimet";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Kërkesa në pritje" };
+export const metadata = { title: "Kërkesa për udhëtim" };
 
 export default async function Kerkesa({ params }: PageProps<"/udhetimi/[id]/kerkesa">) {
   const { id } = await params;
@@ -18,20 +21,24 @@ export default async function Kerkesa({ params }: PageProps<"/udhetimi/[id]/kerk
   if (!udhetimi) {
     notFound();
   }
-  if (udhetimi.vende === 0) {
-    redirect(`/udhetimi/${id}`);
+  const githubId = await idNgaSesioni();
+  let profili;
+  try {
+    profili = githubId ? await lexoProfilin(githubId) : null;
+  } catch {
+    return <GabimDatabaze />;
   }
 
   return (
     <>
       <h1>Kërkesa</h1>
-      <section className="panel pending-panel" aria-labelledby="statusi">
-        <span className="status-clock" aria-hidden="true" />
-        <h2 id="statusi">Në pritje</h2>
-        <p className="pending-route">{udhetimi.nisja} → {udhetimi.destinacioni}</p>
-        <p className="simulation-note">Simulim. Asnjë kërkesë nuk është dërguar.</p>
-        <Link className="action action-primary" href="/">Kthehu te lista</Link>
+      <section className="panel panel-stack" aria-labelledby="rruga-e-kerkeses">
+        <h2 id="rruga-e-kerkeses">{udhetimi.nisja} → {udhetimi.destinacioni}</h2>
+        {!githubId && <Link className="action action-primary" href="/panel">Hyr për të kërkuar vend</Link>}
+        {githubId && profili?.roli !== "udhetar" && <p>Kërkesat për vend dërgohen nga pasagjerët.</p>}
+        {profili?.roli === "udhetar" && <KerkesaEPasagjerit key={id} rideId={id} />}
       </section>
+      <Link className="back-link" href={`/udhetimi/${id}`}>Kthehu te detajet</Link>
     </>
   );
 }
