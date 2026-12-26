@@ -15,7 +15,7 @@ Pagesat, hartat në kohë reale dhe chat-i janë jashtë MVP-së.
 Përdor Node.js 20.9 ose më të ri dhe npm.
 
 1. Në Neon Console zgjidh projektin dhe degën e zhvillimit ku ke leje të punosh. Te **Connect**, kopjo connection string të PostgreSQL për atë databazë. [Dokumentacioni i Neon](https://neon.com/docs/connect/connect-from-any-app)
-2. Në **SQL Editor** të së njëjtës degë dhe databazë, ekzekuto [schema.sql](aplikacioni/schema.sql). Ai krijon tabelën `rides` dhe shton udhëtimet me ID `1`, `2` e `3`. Riekzekutimi i seed-it ruan rreshtat me ID që ekzistojnë.
+2. Në **SQL Editor** të së njëjtës degë dhe databazë, ekzekuto [schema.sql](aplikacioni/schema.sql). Ai krijon tabelën `rides` dhe shton nisjet nga Prishtinë (`1`), Klinë (`2`) dhe Pejë (`3`) drejt AAB-së. Riekzekutimi korrigjon emrin e nisjes për udhëtimin ekzistues të Klinës duke ruajtur të dhënat e tjera.
 3. Nga rrënja e repository-t, instalo paketat.
 
 ```sh

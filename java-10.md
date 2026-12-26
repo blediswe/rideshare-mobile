@@ -8,7 +8,7 @@ Butoni **Kërko vend** tani hap një kërkesë që pasagjeri mund ta dërgojë n
 
 Provat u automatizuan në Edge headless në 375 px me dy sesione të izoluara, pasagjer dhe shofer pronar. U përdorën PostgreSQL lokal përmes PGlite, përgjigje të simuluara nga GitHub OAuth dhe udhëtimet fiktive `week10-accept` e `week10-reject` me nga 2 vende. Migrimi u ekzekutua dy herë lokalisht dhe tri udhëtimet fillestare mbetën të pandryshuara.
 
-## Provat që bëra
+## Provat e automatizuara
 
 ### 1. Kërkesa mbërrin te shoferi
 
@@ -26,6 +26,12 @@ Për `week10-reject`, sesioni i pasagjerit kaloi offline në Edge dhe ruajti pam
 
 Pa sesion, API-ja ktheu `401`. Pasagjeri që provoi të merrte vendim dhe shoferi që provoi të vendoste për udhëtim të huaj morën `403`. Shoferi jopronar nuk pa kërkesat e udhëtimit dhe një pasagjer tjetër nuk pa statusin e kërkesës së parë. Leximet personale kthyen `Cache-Control: private, no-store`. Detajet në Edge shfaqën ende preferimet dhe kontrollin e vendtakimit. `npm run lint`, `npm run typecheck` dhe `npm run build` kaluan.
 
+## Rezultatet manuale
+
+- Kërkesa për **Klinë → AAB** u pranua dhe mbetën **0 vende të lira**.
+- Kërkesa e provës u refuzua. Numri i vendeve të lira mbeti i njëjtë.
+- Kërkesa për **Prishtinë → AAB** mbeti **Në pritje** sepse shoferi nuk ishte pronari i udhëtimit.
+
 ## Ku gjendet puna
 
 - [schema-java10.sql](aplikacioni/schema-java10.sql) krijon `kerkesat`, kufizimin e unikësisë dhe funksionet për dërgim e vendim.
@@ -37,7 +43,7 @@ Në versionin publik të RideShare, pasagjeri dërgoi një kërkesë dhe pa stat
 
 ## Ndihma nga AI
 
-Codex ndihmoi me implementimin, migrimin, testet e automatizuara dhe përmbledhjen e rezultateve. Provat e përshkruara më sipër janë ekzekutuar lokalisht.
+Codex ndihmoi me implementimin, migrimin, testet e automatizuara dhe përmbledhjen e rezultateve. Provat e automatizuara u ekzekutuan lokalisht.
 
 ## Pas dorëzimit të parë
 

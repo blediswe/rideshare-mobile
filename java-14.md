@@ -4,7 +4,7 @@
 
 Shtova tri prova të përsëritshme që thërrasin drejtpërdrejt route handlers dhe rilexojnë gjendjen nga PostgreSQL përmes PGlite. Testet përdorin sesione fiktive dhe skemat reale. Workflow-i i GitHub Actions ekzekuton `npm ci`, `npm test`, `lint`, `typecheck` dhe `build` në Node.js 24. [Ushtrimet e Javës 14](https://arbenl.github.io/lendet/2026-2027/mobile/java-14/ushtrimet.html)
 
-## Prova 1 · Testet dhe ndërtimi
+## Prova 1 · Testet e automatizuara dhe ndërtimi
 
 Ekzekutova `npm test` nga `aplikacioni/` për [pranim.test.mjs](aplikacioni/tests/pranim.test.mjs). Baza Git ishte `88feee1` me ndryshimet lokale të Javëve 13–14.
 
@@ -22,9 +22,19 @@ GitHub Actions ekzekutoi me sukses instalimin e paketave, testet automatike, lin
 
 Commit-i i verifikuar: `9931c87a1e4c05c503ce9b42a7bcaa46f2064284`.
 
-[Ekzekutimi i GitHub Actions](https://github.com/blediswe/rideshare-mobile/actions/runs/51862753838)
+Ekzekutimi i GitHub Actions kishte ID `51862753838`.
 
 Kontrolli i Vercel për të njëjtin commit rezultoi i suksesshëm.
+
+## Rezultatet manuale
+
+| Rasti | Rezultati i vëzhguar |
+| --- | --- |
+| Kërkesa për **Klinë → AAB** | **Pranuar**, me **0 vende të lira**. |
+| Refuzimi i kërkesës së provës | **Refuzuar**, me numrin e vendeve të pandryshuar. |
+| Njoftimet e pasagjerit | Numëruesi tregoi **2 të palexuara**. |
+| Kërkesa për **Prishtinë → AAB** | Mbeti **Në pritje** sepse shoferi nuk ishte pronari i udhëtimit. |
+
 ## Prova 3 · Nisja dhe testimi
 
 [README](README.md#testet-dhe-build-i) përmban dosjen e projektit, komandat dhe konfigurimin. `npm test` përdor databazë në memorie dhe sesione të kontrolluara nga testi.

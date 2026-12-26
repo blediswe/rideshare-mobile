@@ -13,8 +13,12 @@ CREATE TABLE IF NOT EXISTS rides (
 INSERT INTO rides (id, nisja, destinacioni, ora, vende, shoferi, vendtakimi)
 VALUES
   ('1', 'Prishtinë', 'AAB', '08:00', 2, 'Besa', 'Te hyrja e stacionit të autobusëve'),
-  ('2', 'Klina', 'AAB', '08:15', 1, 'Dreni', 'Te stacioni kryesor'),
+  ('2', 'Klinë', 'AAB', '08:15', 1, 'Dreni', 'Te stacioni kryesor'),
   ('3', 'Pejë', 'AAB', '07:30', 0, 'Arta', 'Te hyrja e stacionit të trenit')
 ON CONFLICT (id) DO NOTHING;
+
+UPDATE rides
+SET nisja = 'Klinë'
+WHERE id = '2' AND nisja = 'Klina' AND destinacioni = 'AAB';
 
 COMMIT;

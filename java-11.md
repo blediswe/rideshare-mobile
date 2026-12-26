@@ -4,7 +4,7 @@
 
 Pranimi dhe refuzimi krijojnë nga një njoftim për pasagjerin e kërkesës. Ripërdora polling-un 5-sekondësh dhe rifreskimin pas rilidhjes. Menuja **Njoftimet** tregon historinë dhe numrin e palexuar. Leximi i parë ngarkon historinë në heshtje, ndërsa çdo ID e re dhe e palexuar shfaq një toast gjatë sesionit të hapur. [Ushtrimet e Javës 11](https://arbenl.github.io/lendet/2026-2027/mobile/java-11/ushtrimet.html)
 
-## Përgatitja
+## Provat e automatizuara
 
 Provat u automatizuan në dy sesione të izoluara në Edge headless në 375 px, me OAuth të simuluar dhe PostgreSQL 18.7 lokal. U përdorën udhëtimet fiktive `week11-accept` dhe `week11-reject`, secili me 2 vende.
 
@@ -20,13 +20,17 @@ Një dështim i detyruar në PostgreSQL e la N-1 të palexuar me numrin 1 dhe sh
 
 Shoferi refuzoi K-2 në `week11-reject` ndërsa vetëm sesioni i pasagjerit ishte offline. Pas rilidhjes, pasagjeri pa N-2 dhe numrin 1. Dy lexime periodike të tjera lanë vetëm një N-2 dhe një toast për të. Mbetën 2 vende. API-ja ktheu `Cache-Control: private, no-store` dhe Cache Storage nuk kishte hyrje për njoftimet ose kërkesat.
 
+## Rezultati manual
+
+Numëruesi i njoftimeve në sesionin e pasagjerit tregoi **2 të palexuara**. Në provat manuale, kërkesa për **Klinë → AAB** u pranua dhe kërkesa e provës u refuzua.
+
 ## Prova me kolegun
 
 Prova manuale me koleg mbetet në pritje.
 
 ## Kodi dhe puna e mbetur
 
-[Migrimi](aplikacioni/schema-java11.sql) krijon tabelën dhe trigger-in. [API-ja](aplikacioni/src/app/api/njoftimet/route.ts) përdor sesionin për lexim dhe shënim si të lexuar. [Menuja](aplikacioni/src/components/Njoftimet.tsx) përdor [polling-un e përbashkët](aplikacioni/src/components/useLeximiPeriodik.ts). Migrimi krijon njoftime për vendimet e reja. Provat manuale me llogari të kursit dhe aplikimi në Neon mbeten në pritje.
+[Migrimi](aplikacioni/schema-java11.sql) krijon tabelën dhe trigger-in. [API-ja](aplikacioni/src/app/api/njoftimet/route.ts) përdor sesionin për lexim dhe shënim si të lexuar. [Menuja](aplikacioni/src/components/Njoftimet.tsx) përdor [polling-un e përbashkët](aplikacioni/src/components/useLeximiPeriodik.ts). Migrimi krijon njoftime për vendimet e reja.
 
 ## Zgjerimet
 

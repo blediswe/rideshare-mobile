@@ -127,3 +127,22 @@ test("shoferi jopronar merr 403 pa ndryshuar kërkesën ose vendet", async () =>
   assert.equal(response.status, 403);
   assert.deepEqual(await gjendja(pasagjeri), { id: requestId, statusi: "pending", vende: 1, ora: "09:00" });
 });
+
+test("seed-i korrigjon nisjen në Klinë dhe ruan rezervimet", async () => {
+  const lexoUdhetimet = async () => (await db.query("SELECT * FROM rides ORDER BY id")).rows;
+  assert.equal((await lexoUdhetimet()).find(({ id }) => id === "2").nisja, "Klinë");
+
+  await db.query("UPDATE rides SET nisja = 'Klina', ora = '08:25', shofer_id = $1 WHERE id = '2'", [pronari]);
+  assert.equal((await dergo(pasagjeri, { rideId: "2" })).status, 200);
+  const { rows: [{ id: requestId }] } = await db.query("SELECT id FROM kerkesat WHERE ride_id = '2'");
+  assert.equal((await dergo(pronari, { requestId, decision: "accept" })).status, 200);
+
+  const para = await lexoUdhetimet();
+  const kerkesat = await db.query("SELECT * FROM kerkesat ORDER BY id");
+  const njoftimet = await db.query("SELECT id, kerkesa_id FROM njoftimet ORDER BY id");
+  await db.exec(await readFile(new URL("../schema.sql", import.meta.url), "utf8"));
+
+  assert.deepEqual(await lexoUdhetimet(), para.map((ride) => ride.id === "2" ? { ...ride, nisja: "Klinë" } : ride));
+  assert.deepEqual((await db.query("SELECT * FROM kerkesat ORDER BY id")).rows, kerkesat.rows);
+  assert.deepEqual((await db.query("SELECT id, kerkesa_id FROM njoftimet ORDER BY id")).rows, njoftimet.rows);
+});

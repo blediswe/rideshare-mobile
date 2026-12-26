@@ -13,11 +13,11 @@ Në skenarin e ushtrimit, Arta kërkon udhëtim drejt AAB-së dhe Dreni ka dy ve
 
 | Ekrani | Çfarë shfaq | Veprimi në skicë |
 | --- | --- | --- |
-| **Lista e udhëtimeve** | Një kartë për secilin udhëtim me nisjen, destinacionin, datën, orën dhe vendet e lira. | Prek kartën e udhëtimit për të hapur detajet. |
-| **Detajet e udhëtimit** | Rrugën, datën dhe orën, pikën e takimit, shoferin dhe vendet e lira. | Prek **Kërko një vend**. Kur ka zero vende, shfaqet **Nuk ka vende të lira** dhe butoni çaktivizohet. |
-| **Kërkesa në pritje** | Përmbledhjen e udhëtimit, statusin **Në pritje** dhe mesazhin **Kërkesa u dërgua. Po pret përgjigjen e shoferit.** | Kthehu te lista me **Te udhëtimet**. Kur shoferi e pranon kërkesën, statusi i saj bëhet **E konfirmuar**. |
+| **Lista e udhëtimeve** | Një kartë për secilin udhëtim me nisjen, destinacionin, orën dhe vendet e lira. | Prek **Shiko detajet**. |
+| **Detajet e udhëtimit** | Rrugën, orën, pikën e takimit dhe vendet e lira. | Prek **Kërko vend**. Kur ka zero vende, shfaqet **Nuk ka vende të lira** dhe butoni çaktivizohet. |
+| **Kërkesa në pritje** | Rrugën e udhëtimit dhe statusin **Në pritje**. | Prek **Kthehu te lista** për t’u kthyer te udhëtimet. |
 
-Lidhi ekranet në skicë sipas rrjedhës **Lista → Detajet → Kërkesa në pritje**. Shëno kartën dhe butonin që hapin ekranet pasuese dhe vizato gjendjen e detajeve për zero vende. Fotografoje skicën dhe ruaje si `skica.jpg` ose `skica.png` për dorëzimin e Javës 2. [Udhëzimet e ushtrimit](https://arbenl.github.io/lendet/2026-2027/mobile/java-02/prezantimi-ushtrimeve.html)
+[Skica e rishikuar](skica.png) paraqet rrjedhën **Lista → Detajet → Kërkesa në pritje** për udhëtimin **Klinë → AAB**, si dhe gjendjen kur ka zero vende. [Udhëzimet e ushtrimit](https://arbenl.github.io/lendet/2026-2027/mobile/java-02/prezantimi-ushtrimeve.html)
 
 ## 4. Tri veçoritë e MVP-së
 
@@ -50,4 +50,4 @@ Prova e veçantë e skicës me koleg nuk është dokumentuar.
 
 ## 8. Ndihma nga AI
 
-U përdor Codex për draftin e planit, përshkrimin e ekraneve dhe formulimin e rezultateve të pritshme të provës.
+U përdor Codex për draftin e planit, përshkrimin e ekraneve dhe formulimin e rezultateve të pritshme të provës. Skica u rishikua me ndihmën e AI-së.

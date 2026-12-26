@@ -11,7 +11,16 @@ Demoja shpjegon si një student gjen një vend për në AAB dhe si shoferi prona
 3. **Rezultati.** Pas rileximit, të dy ekranet duhet të tregojnë **Pranuar** dhe 0 vende. Pasagjeri hap njoftimin, sheh kërkesën e saktë dhe numri i palexuar ulet.
 4. **Rasti i vështirë.** Përdor një kërkesë të dytë që ishte në pritje para pranimit. Pranimi i saj duhet të kthejë `409` dhe vendet të mbeten 0. Trego rezultatin nga testi lokal.
 
-Evidenca e ekzekutuar për këta hapa gjendet te [Java 11](java-11.md), [Java 12](java-12.md), [Java 13](java-13.md) dhe [Java 14](java-14.md). Prova manuale e demos me koleg dhe në telefon mbetet në pritje.
+Provat e automatizuara për rrjedhën gjenden te [Java 11](java-11.md), [Java 12](java-12.md), [Java 13](java-13.md) dhe [Java 14](java-14.md).
+
+### Rezultatet manuale
+
+- Kërkesa për **Klinë → AAB** u pranua dhe mbetën **0 vende të lira**.
+- Kërkesa e provës u refuzua. Numri i vendeve të lira mbeti i njëjtë.
+- Numëruesi i njoftimeve të pasagjerit tregoi **2 të palexuara**.
+- Kërkesa për **Prishtinë → AAB** mbeti **Në pritje** sepse shoferi nuk ishte pronari i udhëtimit.
+
+Prova e demos me koleg dhe në telefon mbetet në pritje.
 
 ## Prova 2 · Plani i mbrojtjes gojore
 
